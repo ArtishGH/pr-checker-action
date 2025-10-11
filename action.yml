@@ -1,6 +1,6 @@
 name: "PR Title Checker"
 description: "Validates PR titles in [Type][Lane] <short subject> format"
-author: "Your Name"
+author: "prejsu"
 
 inputs:
   types:
@@ -18,12 +18,8 @@ inputs:
   headerPattern:
     description: "Regex to parse PR title"
     required: false
-    default: '^\\[(?<type>[^\\]]+)]\\[(?<scope>[^\\]]+)] (?<subject>.+)$'
+    default: '^\[(?<type>[^]]+)]\[(?<scope>[^]]+)] (?<subject>.+)$'
 
 runs:
-  using: "node16"
-  main: "src/index.js"
-
-branding:
-  icon: "check"
-  color: "blue"
+  using: "node20"
+  main: "dist/index.js"
