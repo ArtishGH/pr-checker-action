@@ -1,0 +1,25 @@
+name: "PR Title Checker"
+description: "Validates PR titles in [Type][Lane] <short subject> format"
+author: "prejsu"
+
+inputs:
+  types:
+    description: "Allowed PR types"
+    required: true
+    default: "Feature,Fix,Chore,Docs,Refactor,Test,Style,Research"
+  scopes:
+    description: "Allowed PR lanes/scopes"
+    required: true
+    default: "Frontend,Backend,DevOps,UX,General"
+  requireScope:
+    description: "Whether a scope is required"
+    required: false
+    default: "true"
+  headerPattern:
+    description: "Regex to parse PR title"
+    required: false
+    default: '^\[(?<type>[^]]+)]\[(?<scope>[^]]+)] (?<subject>.+)$'
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
