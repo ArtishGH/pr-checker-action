@@ -1,6 +1,6 @@
-import core from '@actions/core';
+const core = require('@actions/core');
 
-export default function parseConfig() {
+function parseConfig() {
     const types = core.getInput('types').split(',').map(s => s.trim());
     const scopes = core.getInput('scopes').split(',').map(s => s.trim());
     const requireScope = core.getInput('requireScope') === 'true';
@@ -8,3 +8,5 @@ export default function parseConfig() {
 
     return { types, scopes, requireScope, headerPattern };
 }
+
+module.exports = parseConfig;

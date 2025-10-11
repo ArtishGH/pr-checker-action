@@ -1,4 +1,4 @@
-export default function validatePrTitle(title, { types, scopes, requireScope, headerPattern }) {
+function validatePrTitle(title, { types, scopes, requireScope, headerPattern }) {
     const match = title.match(headerPattern);
     if (!match || !match.groups) {
         throw new Error(`PR title "${title}" does not match [Type][Lane] <subject> format`);
@@ -14,3 +14,5 @@ export default function validatePrTitle(title, { types, scopes, requireScope, he
         throw new Error(`Scope "${scope}" is not allowed. Allowed scopes: ${scopes.join(', ')}`);
     }
 }
+
+module.exports = validatePrTitle;
