@@ -1,7 +1,7 @@
-import core from '@actions/core';
-import github from '@actions/github';
-import parseConfig from './parseConfig.js';
-import validatePrTitle from './validatePrTitle.js';
+const core = require('@actions/core');
+const github = require('@actions/github');
+const parseConfig = require('./parseConfig.js');
+const validatePrTitle = require('./validatePrTitle.js');
 
 async function run() {
     try {
@@ -26,4 +26,6 @@ async function run() {
     }
 }
 
-await run();
+(async () => {
+    await run();
+})();
