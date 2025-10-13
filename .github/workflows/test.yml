@@ -5,6 +5,11 @@ on:
     types: [opened, edited, reopened, synchronize]
     branches: [main, dev]
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 jobs:
   test-action:
     runs-on: ubuntu-latest
@@ -13,6 +18,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Run PR Title Checker Action
+        id: lint_pr_title
         uses: ./
         with:
           types: "Feature,Fix,Chore,Docs,Refactor,Test,Style,Research"
@@ -20,4 +26,31 @@ jobs:
           requireScope: true
           headerPattern: '^\[(?<type>[^\]]+)]\[(?<scope>[^\]]+)] (?<subject>.+)$'
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+
+      - name: Comment on invalid PR title
+        if: always() && steps.lint_pr_title.outputs.error_message != null
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: pr-title-lint-error
+          message: |
+            📝 **Heads up!** Your PR title doesn’t match the expected format:
+
+            `[Type][Lane] Subject`
+
+            Example valid titles:
+            - `[Feature][Frontend] Add Movie Room UI`
+            - `[Fix][Backend] Prevent overbooking on seats`
+            - `[Docs][General] Improve README`
+
+            Please update the PR title so it follows this format. Thanks! 🙂
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Remove comment if PR title fixed
+        if: steps.lint_pr_title.outputs.error_message == null
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: pr-title-lint-error
+          delete: true
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
