@@ -22,6 +22,7 @@ async function run() {
         core.info(`✅ PR title "${pullRequest.title}" is valid`);
 
     } catch (error) {
+        core.setOutput("error_message", error.message);
         core.setFailed(error.message);
     }
 }
