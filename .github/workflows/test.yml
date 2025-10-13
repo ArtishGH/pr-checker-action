@@ -27,10 +27,10 @@ jobs:
           headerPattern: '^\[(?<type>[^\]]+)]\[(?<scope>[^\]]+)] (?<subject>.+)$'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        continue-on-error: true
+        continue-on-error: false
 
       - name: Comment on invalid PR title
-        if: always() && steps.lint_pr_title.outputs.error_message != null
+        if: failure()
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: pr-title-lint-error
@@ -47,8 +47,9 @@ jobs:
             Please update the PR title so it follows this format. Thanks! 🙂
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+
       - name: Remove comment if PR title fixed
-        if: steps.lint_pr_title.outputs.error_message == null
+        if: success()
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: pr-title-lint-error
