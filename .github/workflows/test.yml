@@ -38,6 +38,9 @@ jobs:
             📝 **Heads up!** Your PR title doesn’t match the expected format:
 
             `[Type][Lane] Subject`
+            
+            Accepted Types: Feature, Fix, Chore, Docs, Refactor, Test, Style
+            Accepted Lanes: Frontend, Backend, DevOps, UX, General
 
             Example valid titles:
             - `[Feature][Frontend] Add Movie Room UI`
